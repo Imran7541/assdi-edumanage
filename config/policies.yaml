@@ -1,0 +1,50 @@
+# Zero-Trust Security & Role Policy
+version: "1.0"
+environment: "production"
+
+roles:
+  SUPER_ADMIN:
+    description: "Full system administration and configuration"
+    permissions:
+      - "system:*"
+      - "course:*"
+      - "batch:*"
+      - "user:*"
+      - "audit:read"
+
+  COORDINATOR:
+    description: "Assigned course-level monitoring and operations"
+    permissions:
+      - "course:read:assigned"
+      - "batch:read:assigned"
+      - "attendance:read:scoped"
+      - "feedback:read:scoped"
+      - "reports:export:scoped"
+
+  TEACHER:
+    description: "Assigned batch classroom instructor"
+    permissions:
+      - "batch:read:assigned"
+      - "session:manage:assigned"
+      - "qr:generate:assigned"
+      - "attendance:manage:assigned"
+      - "feedback:read:assigned"
+      - "help_request:manage:assigned"
+
+  STUDENT:
+    description: "Enrolled course learner"
+    permissions:
+      - "profile:read_write:self"
+      - "session:read:enrolled"
+      - "qr:scan:enrolled"
+      - "feedback:submit:enrolled"
+      - "help_request:create:self"
+
+  OBSERVER:
+    description: "Institutional management read-only oversight"
+    permissions:
+      - "analytics:read:aggregate"
+      - "reports:export:approved"
+    restrictions:
+      - "mask_pii: true"
+      - "data_mutation: false"

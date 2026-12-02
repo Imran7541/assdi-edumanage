@@ -1,0 +1,23 @@
+{
+  "name": "assdi-learning-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASSDI - Student Learning Progress, Feedback & Management System",
+  "scripts": {
+    "build": "pnpm --filter \"./apps/*\" --filter \"./packages/*\" build",
+    "dev": "pnpm --parallel dev",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "ts-node prisma/seed.ts",
+    "test": "pnpm --filter \"./apps/*\" --filter \"./packages/*\" test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "prisma": "^5.19.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.19.1"
+  }
+}
