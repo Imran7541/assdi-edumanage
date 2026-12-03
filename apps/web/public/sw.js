@@ -1,5 +1,5 @@
-// ASSDI PWA Production Service Worker (v1.3.0 - Enhanced Resilience & Dual-Mode Recovery)
-const CACHE_NAME = 'assdi-pwa-cache-v1.3.0';
+// ASSDI PWA Production Service Worker (v1.4.0 - Cloudflare Pages Static Export & Clean Cache Purge)
+const CACHE_NAME = 'assdi-pwa-cache-v1.4.0';
 const STATIC_ASSETS = [
   '/offline',
   '/manifest.json',
