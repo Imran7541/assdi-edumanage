@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { PWARegister } from '../components/pwa-register';
 import { PWAInstallBanner } from '../components/pwa-install-banner';
+import { AuthGuard } from '../components/auth-guard';
 
 export const metadata: Metadata = {
   title: 'ASSDI Learning Management System',
@@ -47,7 +48,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#F3F7F5] text-slate-800 flex flex-col antialiased">
         <PWARegister />
-        {children}
+        <AuthGuard>{children}</AuthGuard>
         <PWAInstallBanner />
       </body>
     </html>

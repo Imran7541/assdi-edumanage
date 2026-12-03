@@ -2,7 +2,7 @@
   "name": "আস-সুন্নাহ স্কিল ডেভেলপমেন্ট ইনস্টিটিউট (ASSDI)",
   "short_name": "ASSDI LMS",
   "description": "Student Learning Progress, Attendance & Feedback Portal — As-Sunnah Skill Development Institute",
-  "start_url": "/student/dashboard",
+  "start_url": "/login",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

@@ -39,7 +39,7 @@ export default function LoginPage() {
   const [loginId, setLoginId] = useState('admin');
   const [password, setPassword] = useState('Admin@ASSDI2026');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [selectedRole, setSelectedRole] = useState<RoleKey>('admin');
@@ -56,7 +56,7 @@ export default function LoginPage() {
       });
 
       if (res.success && res.data?.accessToken) {
-        ApiClient.setToken(res.data.accessToken);
+        ApiClient.setToken(res.data.accessToken, rememberMe);
         const roles = res.data.user?.roles?.map((r: any) => r.code) || [];
 
         if (roles.includes('SUPER_ADMIN') || roles.includes('ADMIN')) {
@@ -76,23 +76,23 @@ export default function LoginPage() {
       // Offline / Demo Fallback Mode
       const id = loginId.toLowerCase().trim();
       if (id === 'admin' || id.includes('admin')) {
-        ApiClient.setToken('demo_admin_jwt_token');
+        ApiClient.setToken('demo_admin_jwt_token', rememberMe);
         router.push('/admin/dashboard');
         return;
       } else if (id.startsWith('c-') || id.includes('coord')) {
-        ApiClient.setToken('demo_coord_jwt_token');
+        ApiClient.setToken('demo_coord_jwt_token', rememberMe);
         router.push('/coordinator/dashboard');
         return;
       } else if (id.startsWith('obs') || id.includes('observer') || id.includes('mgmt')) {
-        ApiClient.setToken('demo_observer_jwt_token');
+        ApiClient.setToken('demo_observer_jwt_token', rememberMe);
         router.push('/observer/dashboard');
         return;
       } else if (id.startsWith('t-') || id.includes('teacher')) {
-        ApiClient.setToken('demo_teacher_jwt_token');
+        ApiClient.setToken('demo_teacher_jwt_token', rememberMe);
         router.push('/teacher/dashboard');
         return;
       } else {
-        ApiClient.setToken('demo_student_jwt_token');
+        ApiClient.setToken('demo_student_jwt_token', rememberMe);
         router.push('/student/dashboard');
         return;
       }
